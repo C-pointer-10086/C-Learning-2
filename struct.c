@@ -1,4 +1,9 @@
 #include<stdio.h>
+	typedef enum{
+		red,
+		bule,
+		green
+	}color;
 	typedef union one{
 		int a;
 		int b;
@@ -27,6 +32,7 @@ int main(void){
 	you_number lihua;
 	one two;
 	two.a=100;
+	color abbb=red;
 	printf("%d\n",two.a);
 	two.b=200;
 	printf("%d\n",two.b);
@@ -42,5 +48,7 @@ int main(void){
 	scanf("%d",&lihua.weight);
 	input(lihua);
 	printf("%s\n",mike.mike.name);
+	if(abbb==red){printf("\033[91mRED\033[0m\n");}
 	return 0;
 }
+
