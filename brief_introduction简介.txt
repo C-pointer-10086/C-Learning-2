@@ -1,5 +1,5 @@
 =========================================
-C 语言学习项目集 - 正式版本 v1.0.4
+C 语言学习项目集 - 正式版本 v1.0.6
 =========================================
 
 【项目简介】
@@ -20,53 +20,11 @@ C 语言学习项目集 - 正式版本 v1.0.4
    * ptr.c           ：测试指针（Pointers）。
    * struct.c        ：测试结构体，测试结构体（Structs）。
    * goto.c          : 测试goto。
+   * malloc.c        : 测试内存管理。
 4. 文档
    * brief_introduction简介.txt ：描述版本信息以及每个文件的作用（即本文件）。
-
-=========================================
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-=========================================
-C Language Learning Projects - Official Version v1.0.4
-=========================================
-
-[Project Overview]
-This repository documents my journey of self-learning C language, including test codes and hands-on projects.
-
-[File & Directory Description]
-
-1. Core Projects
-   * student_marks.c : The most mature project currently (Student Grade Manager).
-   * big_float.c     : A self-implemented arbitrary-precision arithmetic (BigInt) program. It is currently a work in progress and paused while I study the prerequisite technologies.
-
-2. Legacy Versions
-   * pow.c           : The predecessor version of the BigInt program.
-
-3. Technical Tests & Verification
-   * ADD/            : Main folder for verifying multi-file compilation.
-   * de.c            : Test for macro definitions.
-   * ptr.c           : Test for pointers.
-   * struct.c        : Test for structs.
-
-4. Documentation
-   * brief_introduction简介.txt : Describes the version and the purpose of each file (this file).
+5. 预告
+   * 大数运算可能将在下个版本，亦或是下下个版本中重构，因为其的前置技能内存管理多文件，宏定义，结构体
+     已经差不多可以开始运用了。
 
 =========================================
