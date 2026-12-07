@@ -13,11 +13,16 @@ int ma(unn *e,int f){
 		int *add=realloc(e->a->h,f*sizeof(int));
 		if(add==NULL){return -1;}
 		e->a->h=add;
-		e->b=f;
+o		e->b=f;
 		return 1;
 }
+void mall(void **dddd){
+	*dddd=malloc(sizeof(unn));
+}
 int main(void){
-	unn *d=malloc(sizeof(unn));
+	unn *d;
+	void **dddd=(void **)&d;
+	mall(dddd);
 	if(d==NULL){return 1;}
 	d->a=malloc(sizeof(un));
 	if(d->a==NULL){return 1;}
