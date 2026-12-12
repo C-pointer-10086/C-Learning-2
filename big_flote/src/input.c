@@ -143,23 +143,35 @@ error_type_t input_validation(input_user_t* input_user) {
 
 			if(error_input==1||error_output==1){
 
-				printf("我们遇到一些问题\n");
+			int choise=error_choose;
 
-				do{
-					printf("你可选择重试(1)或者放弃(2):");
-					scanf("%d",&error_choice);
+			if(choise==0){goto ALLOCATE;}else{return 1;}
 
-					int c;
-					bool choice=true;
-					while ((c = getchar()) != '\n' && c != EOF);
-
-					switch(error_choice){
-						case 1:goto ALLOCATE;break;
-						case 2:return 1;break;
-						default:printf("请输入正确选项\n");choice=false;
-					}
-				}while(choice!=true);
 			}
 		}
+
+		error_type_t error_num =get_input(input);
+		if
+	}
+
+	static inline int error_choose(void){
+
+		int error_choose;
+
+		printf("我们遇到一些问题\n");
+		 do{
+			printf("你可选择重试(1)或者放弃(2):");
+			scanf("%d",&error_choice);
+
+			int c;
+			bool choice=true;
+			while ((c = getchar()) != '\n' && c != EOF);
+
+			switch(error_choice){
+			case 1:return 0;break;//重试
+			case 2:return 1;break;//放弃
+			default:printf("请输入正确选项\n");choice=false;
+			}
+		}while(choice!=true);
 	}
 
