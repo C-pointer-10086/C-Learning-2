@@ -47,11 +47,10 @@ input.h
 	#include"date_struct.h"
 	#ifndef input_h
 	#define input_h
-
 	error_type_t get_input(input_user_t *input_user);//获取输入
 	error_type_t input_validation(input_user_t*input_user);//检测输入是否非法
 	error_type_t input_conversion(input_user_t*input_user,number_t*output_number);//将字符串转为数字
-	void input_wrapper(input_nser_t*input_user,number_t*output_number,char*output);
+	int input_wrapper(number_t*output_number,char*msg);//总封装
 
 	#endif
 
@@ -68,13 +67,34 @@ input.c
 		/*赋值给input_user
 		 *接着处理各种报错
 		*/
+		NOTE:要事先给input_user这个指针 malloc
 	}
-allocate_memory.h
-	#include"date_struct.h"
-	#ifndef allocate_memory_h
-	#define allocate_memory_h
+	error_type_t input_validation(input_user_t*input_user){
+		NOTE:如果非法输入后续要free
+	}
+	error_type_t input_conversion(input_user_t*input_user,number_t*output_number){
+		NOTE:outout_number这个指针得先 malloc，且digits capacity都得提前搞好
+	}
+	//wrappr 没特别要注意的，但须确保(不确保也行，因为是给用户看的)msg提示要正确
 
-	error_type_t allocate_memory__input_user(void ** input_user);
-	error_type_t allocate_memory__number(void ** number);
+memory_management.h
+	#ifndef memory_management_h
+        #define memory_management_h
+        #include"date_struct.h"
 
-	#endif
+        #define ALLOCATE_MEMORY(ptr,size,error)                   \
+                        do{                                        \
+                                void*new_ptr=allocate_memory(size);\
+                                (ptr)=new_ptr;                     \
+				error=0;			   \
+				if(ptr==NULL){(error)=1}	   \
+				new_ptr==NULL;			   \
+                        }while(0)    NOTE:ptr必须是个指针，size要么sizeofinput_user_t||number_t,error要求没那么高，存错误码的，自己看情况办，你完全可以改成error_type_t类型，我反正是用int
+
+        void*allocate_memory(size_t p);//通用指针初始赋值
+        error_type_t allocate_memory_digits_capacity(input_user_t*input_user,number_t*output);//进一步赋值
+        void memory_free_input_user(input_user_t*input_user);//释放不用的input_user
+	NOTE:千万不得将其用在除input.c 中的wrapper之外，因为这三个函数未做处理异常情况，调用前须确保不会有异常情况，理论上可以优化为内联函数，但我懒得改了🙃🙃🙃
+
+        #endif
+
