@@ -1,0 +1,3 @@
+/data/data/com.termux/files/home/C_Projects/big_flote/build/CMakeFiles/bignum.dir
+/data/data/com.termux/files/home/C_Projects/big_flote/build/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/C_Projects/big_flote/build/CMakeFiles/rebuild_cache.dir

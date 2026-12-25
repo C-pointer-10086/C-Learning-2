@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/data/data/com.termux/files/home/C_Projects/big_flote/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

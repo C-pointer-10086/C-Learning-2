@@ -126,10 +126,38 @@ error_type_t input_validation(input_user_t* input_user) {
                         return OK;
 	}
 
+	static inline int error_choose(char *remind){
+    int error_choice = 0;
+    printf("\033[31m%s\033[0m\n", remind);
+
+    while (1) {
+        printf("你可选择\033[92m重试(1)\033[0m或者\033[91m放弃(2)\033[0m:");
+        if (scanf("%d", &error_choice) != 1) {
+            error_choice = 0;
+        }
+
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF) {
+        }
+
+        if (c == EOF) {
+            clearerr(stdin);
+            printf("退出请按二，本程序任意输入处都不支持ctrl+D\n");
+            continue;
+        }
+
+        if (error_choice == 1) return 0;
+        if (error_choice == 2) return 1;
+
+        printf("\033[3m请输入正确选项\033[0m\n");
+    }
+}
+
 	int input_wrapper(number_t**output_number,char*msg){
 
-		input_user_t*input==NULL;
-		*output_number==NULL;
+		input_user_t*input=NULL;
+		*output_number=NULL;
+		int error_choice;
 		{
 			int error_input=0;
 			int error_output=0;
@@ -137,41 +165,46 @@ error_type_t input_validation(input_user_t* input_user) {
 
 			ALLOCATE:
 			if(input!=NULL){free(input);}
-			if(*output!=NULL){free(*output);}
+			if(*output_number!=NULL){free(*output_number);}
 			ALLOCATE_MEMORY(input,sizeof(input_user_t),error_input);
 			ALLOCATE_MEMORY(*output_number,sizeof(number_t),error_output);
 
 			if(error_input==1||error_output==1){
 
-			int choise=error_choose;
+			error_choice=error_choose("we need some error");
 
-			if(choise==0){goto ALLOCATE;}else{return 1;}
+			if(error_choice==0){goto ALLOCATE;}else{free(input);free(*output_number);return 1;}
 
 			}
 		}
 
-		error_type_t error_num =get_input(input);
-		if
-	}
+		{
+			printf("\033[47m\033[30m%s\033[0m\n",msg);//用户提示词
 
-	static inline int error_choose(void){
+			getinput: ;
+			error_type_t error_num =get_input(input);
 
-		int error_choose;
-
-		printf("我们遇到一些问题\n");
-		 do{
-			printf("你可选择重试(1)或者放弃(2):");
-			scanf("%d",&error_choice);
-
-			int c;
-			bool choice=true;
-			while ((c = getchar()) != '\n' && c != EOF);
-
-			switch(error_choice){
-			case 1:return 0;break;//重试
-			case 2:return 1;break;//放弃
-			default:printf("请输入正确选项\n");choice=false;
+			if(error_num!=OK){
+				error_choice=error_choose("we need some error");
+				if(error_choice==0){goto getinput;}else{free(input);free(*output_number);return 1;}
 			}
-		}while(choice!=true);
+
+			error_num=input_validation(input);
+
+			if(error_num!=OK){
+				error_choice=error_choose("输入非法");
+				if(error_choice==0){free(input->input);input->input=NULL;goto getinput;}else{memory_free_input_user(input);free(*output_number);return 1;}
+			}
+
+			allocate_number:
+			if(allocate_memory_digits_capacity(input,*output_number)!=OK){
+				error_choice=error_choose("we need some error");
+				if(error_choice==0){goto allocate_number;}else{memory_free_input_user(input);free(*output_number);return 1;}
+			}
+		}
+		input_conversion(input,*output_number);
+		memory_free_input_user(input);
+		return 0;
 	}
+
 

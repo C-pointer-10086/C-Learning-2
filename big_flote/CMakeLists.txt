@@ -8,6 +8,8 @@ add_compile_options(-Wall -Wextra)
 
 add_executable(bignum
     src/input.c
+    src/memory_management.c
+    src/main.c
 )
 
 target_include_directories(bignum PRIVATE include/)
