@@ -26,5 +26,3 @@ static inline int compare(number_t*addend1,number_t*addend2){
 	if(addend1->fractional_digits>addend2->fractional_digits){return 1;}
 	return 2;
 }
-
-
